@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Legendary Bloom</title>
-<meta name="claude:search" content="One-page website for Legendary Bloom and its upcoming Android gym app Gym Roulette Neo. Visitors spin a weight-plate workout wheel, watch two short promo videos, pick one of the app's anime trainers Kaito and Hana, tap a boss to drain its health bar, earn XP and hunt for hidden flowers. Dark purple app theme with anime touches and a gym setting: speed lines, falling petals, barbells and a gym-room backdrop.">
+<meta name="claude:search" content="One-page website for Legendary Bloom and its upcoming Android gym app Gym Roulette Neo. Visitors spin a weight-plate workout wheel, watch two short promo videos, join a waiting list, pick one of the app's anime trainers Kaito and Hana, tap a boss to drain its health bar, earn XP and hunt for hidden flowers. Dark purple app theme with anime touches and a gym setting: speed lines, falling petals, barbells and a gym-room backdrop.">
 <meta name="description" content="Legendary Bloom makes apps that play back. Our first app, Gym Roulette Neo, spins a wheel to pick your workout, with anime trainers Kaito and Hana. Coming soon to Google Play.">
 <meta name="theme-color" content="#0D0818">
 <meta property="og:title" content="Legendary Bloom: we make apps that play back">
@@ -225,6 +225,23 @@ h2 .hi{color:var(--purple)}
 .bosscard.down .ko{display:block}
 .bosscard.down .art .bossimg{transform:rotate(90deg) translateX(10%);opacity:.5;transition:transform .4s}
 
+/* ---------- Waiting list ---------- */
+.waitlist .wrap{display:grid;gap:30px;align-items:start}
+.wl{padding:22px;display:grid;gap:16px}
+.wl label.f{font-weight:600;font-size:15px;color:var(--soft);margin-bottom:6px;display:block}
+.wl input[type=text],.wl input[type=email],.wl textarea{width:100%;font:16px/1.4 var(--body);color:var(--text);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
+.wl textarea{min-height:84px;resize:vertical}
+.wl input:focus,.wl textarea:focus{outline:2px solid var(--lilac);outline-offset:1px}
+.wl .row{display:grid;gap:16px}
+.wl .note{font-size:14px;color:var(--muted);margin:0}
+.wl .done{display:none;background:var(--surf2);border:1px solid var(--lilac);border-radius:14px;padding:14px;font-size:15px}
+.wl .done.show{display:block}
+.wl .err{color:var(--pink);font-size:14px;font-weight:600;margin:0;min-height:1em}
+.perks{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.perks li{display:flex;gap:10px;align-items:center;color:var(--soft);font-weight:600}
+.perks li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--purple);flex:none}
+@media(min-width:820px){.waitlist .wrap{grid-template-columns:.9fr 1.1fr}.wl .row{grid-template-columns:1fr 1fr}}
+
 /* ---------- About / Contact ---------- */
 .about .wrap{display:grid;gap:30px;align-items:center}
 .rules{padding:24px;position:relative;overflow:hidden}
@@ -322,6 +339,7 @@ dialog .pair img{height:150px;width:auto}
         <li><a href="#videos">Videos</a></li>
         <li><a href="#app">The app</a></li>
         <li><a href="#trainers">Trainers</a></li>
+        <li><a href="#waitlist">Waiting list</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -345,8 +363,9 @@ dialog .pair img{height:150px;width:auto}
       <h1 id="heroTitle">We make apps that <span class="hi">play back.</span></h1>
       <p class="intro">Legendary Bloom makes apps that turn everyday stuff into a game. Our first app, Gym Roulette Neo, lets a wheel pick your workout while Kaito and Hana cheer you on. Try the wheel right here.</p>
       <div class="cta">
-        <a class="btn" href="#videos">Watch the videos</a>
-        <span class="soonline">Coming soon to Google Play</span>
+        <a class="btn" href="#waitlist">Join the waiting list</a>
+        <a class="btn pink" href="#videos">Watch the videos</a>
+        
       </div>
     </div>
 
@@ -566,6 +585,34 @@ dialog .pair img{height:150px;width:auto}
   </div>
 </section>
 
+<!-- WAITING LIST -->
+<section class="waitlist" id="waitlist" data-xp="waitlist" aria-labelledby="wlTitle">
+  <div class="wrap">
+    <div>
+      <div class="kick"><span class="tag pink">Waiting list</span><span class="jp" aria-hidden="true">予約</span></div>
+      <h2 id="wlTitle">Be first <span class="hi">in line</span></h2>
+      <p class="lede">Gym Roulette Neo is coming soon to Google Play. Join the waiting list and we'll email you the moment it's ready.</p>
+      <ul class="perks">
+        <li>Hear first when the app launches</li>
+        <li>Be ready on day one with Kaito and Hana</li>
+        <li>No spam. Just the good stuff.</li>
+      </ul>
+    </div>
+    <form class="card wl" id="wl" novalidate>
+      <div class="row">
+        <div><label class="f" for="wlName">Your name</label><input type="text" id="wlName" name="name" autocomplete="name" required></div>
+        <div><label class="f" for="wlEmail">Your email</label><input type="email" id="wlEmail" name="email" autocomplete="email" inputmode="email" required></div>
+      </div>
+      <div><label class="f" for="wlCountry">Country (optional)</label><input type="text" id="wlCountry" name="country" autocomplete="country-name"></div>
+      <div><label class="f" for="wlNote">Anything to tell us? (optional)</label><textarea id="wlNote" name="note"></textarea></div>
+      <p class="err" id="wlErr" aria-live="polite"></p>
+      <button class="btn pink" type="submit">Join the waiting list</button>
+      <p class="note">This opens your email app with your details filled in. Just press Send.</p>
+      <div class="done" id="wlDone" role="status">Your email app should open now with your sign-up ready to send. If it didn't open, email <b>support@legendarybloom.com</b> with your name and the words "waiting list".</div>
+    </form>
+  </div>
+</section>
+
 <!-- 6. ABOUT -->
 <section class="about" id="about" data-xp="about" aria-labelledby="aboutTitle">
   <div class="wrap">
@@ -749,6 +796,23 @@ dialog .pair img{height:150px;width:auto}
     $$('.reel video').forEach(o => { if (o !== v) o.pause(); });
     if (!st.vids.includes(i)) { st.vids.push(i); addXP(15); }
   }));
+
+  /* ---------- waiting list: opens the visitor's email app ---------- */
+  $('#wl').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = $('#wlName').value.trim(), mail = $('#wlEmail').value.trim();
+    const err = $('#wlErr');
+    if (!name) { err.textContent = 'Please add your name.'; $('#wlName').focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) { err.textContent = 'Please add a valid email address.'; $('#wlEmail').focus(); return; }
+    err.textContent = '';
+    const body = ['Please add me to the Gym Roulette Neo waiting list.', '', 'Name: ' + name, 'Email: ' + mail,
+      'Country: ' + ($('#wlCountry').value.trim() || '-'), '', $('#wlNote').value.trim()].join('\n');
+    const href = 'mailto:support@legendarybloom.com?subject=' + encodeURIComponent('Waiting list: ' + name) + '&body=' + encodeURIComponent(body);
+    $('#wlDone').classList.add('show');
+    if (!st.wl) { st.wl = 1; addXP(30); }
+    jingle();
+    window.location.href = href;
+  });
 
   /* ---------- 3. feature cards ---------- */
   $$('.flip').forEach(b => b.addEventListener('click', () => {
